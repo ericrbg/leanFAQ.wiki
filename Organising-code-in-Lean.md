@@ -39,3 +39,7 @@ end abc
 ### Is there any difference between names created by `namespace abc` and just pretending the lemma name with `abc.`?
 
 No.
+
+## What does `noncomputable` and `noncomputable theory` do?
+
+Lean is not only a theorem prover, but also a programming language. Therefore, it allows computing of things (and even using them for proofs! look up `dec_trivial` for further information). However, as mathematicians, we sometimes want to take data out of an existential, which cannot be computable. Therefore, to tell Lean about this, we need to warn it by putting `noncomputable` before the declaration. `noncomputable theory` marks all declarations in the current file `noncomputable`.
