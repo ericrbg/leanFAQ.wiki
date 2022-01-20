@@ -10,3 +10,29 @@ This is a formalization of ZFC set theory within Lean, which is used only to pro
 
 ### †: Why the `*` in `Type`?
 In Lean, we have an endless hierarchy of types, `Prop / Sort 0 : Type / Sort 1 : Type 1 : ...`. Apart from Prop, these all behave identically, but due to Russell-like paradoxes, we cannot have `Type : Type` like in Python. (google Girard's paradox for the exact details, or see [this](https://github.com/leanprover-community/mathlib/blob/master/counterexamples/girard.lean) formalization in `mathlib`). Therefore, we have the syntax `Type*` to mean any of these `Type`s (or similarly `Sort*` for any `Sort`).
+
+## Why do I often need to chain many tactics to prove something "obvious"?
+
+For many reasons, including maintainability, it's much better for Lean to have separate tactics that do specific things as opposed to an `it_is_obvious` tactic.
+
+## How can I make my proofs faster?
+
+There isn't really a simple answer to this, but here is a bag of useful tricks of any level:
+
+* `squeeze_(d)simp(a)`/`simp?` makes your `simp`s faster.
+* use the profiler, with `set_option pp.profiler true`. This can give you an idea of what tactics are taking a while.
+* if you have some section of a proof in `{}`s, you can prepend it with `sorry ; {...}` so it won't execute. This doesn't speed up the final proof, but allows you to work on it much more efficiently + can help you isolate where the problem is.
+* sadly, `ac_refl` is quite slow. If you can, try do the associativity/commutativity yourself :/ (this one is a massive pain)
+* (feel free to add any tips you know!)
+
+## How to search for theorems?
+
+Sometimes, the first approach is trying to write what name you'd expect the lemma to have and seeing how it goes. This works a surprising amount of the time, but can sometimes require you to use the VSCode global search in the `mathlib` source, as the Intellisense suggestions can sometimes not be perfect. There's also useful tactics such as `suggest` or `library_search`; `suggest` tends to work inline and can give you partial solutions, but `library_search` requires the exact statement, e.g. if you wanted to know that `a + b = b + a` for `a b : ℕ`, you could try this within your proof:
+
+```lean
+begin
+    ...
+    have : a + b = b + a := by library_search, -- Try this: add_comm
+    ...
+end
+```
