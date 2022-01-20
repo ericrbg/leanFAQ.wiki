@@ -1,4 +1,1 @@
-issues to cover (so they don't get lost):
-
-* `bit0/bit1`?
-* `has_pow ℝ ℝ`
+Put things you'd like to see covered here! (Or add them to the wiki yourself :b)

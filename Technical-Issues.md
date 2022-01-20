@@ -17,3 +17,11 @@ Lean 3 has something called an instance cache, which speeds up instance search. 
 ### Why should I NEVER use `tactic.unfreeze_local_instances`?
 
 It is really, really bad for performance to not re-freeze local instances, and this can often be forgotten when using this tactic. Just use `resetI` instead.
+
+## Why can't I take powers of two real numbers?
+
+The instance of `has_pow ℝ ℝ` is in `analysis.special_functions.pow`. Please import this file, and note that theorems specifically about this power usually mention `rpow` as opposed to `pow`.
+
+## What is `bit0`/`bit1`?
+
+`bit0` is the function x ↦ 2x, and `bit1` is the function x ↦ 2x + 1. These are useful to represent numerals as "binary", in some way, as if `x₁x₂...xₙ` is a binary string, then `bit{k} x₁x₂...xₙ` has the binary representation `x₁...xₙk`. Therefore, this is used internally by Lean to represent numerals of any type.
