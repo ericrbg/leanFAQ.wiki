@@ -5,3 +5,6 @@ Until you get a full proof, change it to a `lemma`. This is a side-effect of Lea
 ## I am trying to use `my_lemma`, but there is also `abc.my_lemma` and `abc` is open. How can I access the non-namespaced `my_lemma`?
 
 Use `_root_.mylemma`.
+
+## What is `prelude`? Should I use it?
+No. `prelude` is used by Lean internally to setup the framework of the theorem prover itself, you should not be using it in your own code.
