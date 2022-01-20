@@ -14,7 +14,7 @@ This tells Lean that, for the next section, you want to use the variables listed
 
 ## What is the difference between `namespace`, `section`?
 
-The first two are ways of separating code; however, they slightly differ in what they do. `section` is just for the programmer's benefit; any `variables`/`parameters` declared in them, and any `open`s ()[TODO: hyperlink this to above], are scoped to that section, but otherwise nothing else changes. `namespace` also prepends the name of said namespace to any declarations made within there, and `open`s the namespace, for example:
+They are both ways of separating code; however, they slightly differ in what they do. `section` is just for the programmer's benefit; any `variables`/`parameters` declared in them, and any `open`s ()[TODO: hyperlink this to above], are scoped to that section, but otherwise nothing else changes. `namespace` also prepends the name of said namespace to any declarations made within there, and `open`s the namespace, for example:
 
 ```lean
 namespace abc
