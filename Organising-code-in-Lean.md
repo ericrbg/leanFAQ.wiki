@@ -36,7 +36,7 @@ example : myfoo = 2 := rfl -- note that I don't need to type `abc.myfoo`!
 end abc
 ```
 
-### Is there any difference between names created by `namespace abc` and just pretending the lemma name with `abc.`?
+### Is there any difference between names created by `namespace abc` and just prepending the lemma name with `abc.`?
 
 No.
 
