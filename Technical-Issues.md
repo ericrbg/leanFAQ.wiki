@@ -10,9 +10,13 @@ Use `_root_.mylemma`.
 
 No. `prelude` is used by Lean internally to setup the framework of the theorem prover itself, you should not be using it in your own code.
 
-## Why does Lean complain about a missing instance when it's in my goal state?
+## Why does Lean complain about a missing instance when it's right there?
 
 Lean 3 has something called an instance cache, which speeds up instance search. However, this is not updated whenever you add a new instance to the state; you need to manually reset this yourself. There is tactics for this, such as `resetI`, but there's also tactics that allow you to do it whilst introducing the instances yourself, such as `haveI`, `introsI`, `casesI`. Lean 4 is (thankfully) removing the instance cache, so this will not affect us in the future.
+
+### Does this also happen in term mode?
+
+Yes; if you have a term of the form `∀ [my_instance K], foo` then you will need to instead write `∀ [my_instance K], by exactI foo`.
 
 ### Why should I NEVER use `tactic.unfreeze_local_instances`?
 
