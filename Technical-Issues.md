@@ -22,6 +22,10 @@ Yes; if you have a term of the form `∀ [my_instance K], foo` then you will nee
 
 It is really, really bad for performance to not re-freeze local instances, and this can often be forgotten when using this tactic. Just use `resetI` instead.
 
+## Unknown identifier? It should be there!
+
+Make sure that the file the definition lies in is imported; Lean doesn't care if you re-import a file, so if you're trying to debug this just add the exact file name that provides the definition explicitly. Also, make sure to check namespacing; functions that in normal mathematical use don't have namespaces can sometimes have them in Lean (e.g. `real.sqrt`).
+
 ## Why can't I take powers of two real numbers?
 
 The instance of `has_pow ℝ ℝ` is in `analysis.special_functions.pow`. Please import this file, and note that theorems specifically about this power usually mention `rpow` as opposed to `pow`.
