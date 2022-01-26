@@ -16,3 +16,11 @@ You can also use `show_term { ... }` for any tactic(s), but this will produce te
 ### Why does `squeeze_simp` output "Match failed"?
 
 See `mathlib` [issue #11196](https://github.com/leanprover-community/mathlib/issues/11196).
+
+# `rw`
+
+## Why does `rw` rewrite many occurrences of the same term, but not of other terms?
+
+## Why do I get "motive not type-correct"?
+
+For this, it is important to understand how `rw` works. If you have some expression of type `p x`, then `eq.subst ‹x = y› p x` is a term of type `p y`. So what `rw` does under the covers is to turn your current goal into such a term, and then apply the correct `eq.subst`. It would be nice if it did this only once, but this cause issues with implicit arguments containing `x` and such like, so this cannot be done automatically - try the tactic `nth_rewrite`. Indeed, "motive not type correct" is essentially a symptom of missing some appearances (in this case, I'd recommend either trying `simp_rw` or asking Zulip). 
