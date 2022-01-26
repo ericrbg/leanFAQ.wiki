@@ -33,3 +33,7 @@ The instance of `has_pow ℝ ℝ` is in `analysis.special_functions.pow`. Please
 ## What is `bit0`/`bit1`?
 
 `bit0` is the function x ↦ 2x, and `bit1` is the function x ↦ 2x + 1. These are useful to represent numerals as "binary", in some way, as if `x₁x₂...xₙ` is a binary string, then `bit{k} x₁x₂...xₙ` has the binary representation `x₁...xₙk`. Therefore, this is used internally by Lean to represent numerals of any type.
+
+## Why does `ℕ` have two (defeq) `0`s?
+
+Firstly, there's the `nat.zero` which is part of the inductive construction of `ℕ`; however, for `ℕ` to be a semiring, it also gets given a `has_zero` instance. Unfortunately, Lean internally pretty-prints `nat.zero` as 0, so this can lead to confusing error messages (for example, when you `apply nat.rec_on` and try to `rw` in the zero case). A useful lemma for this is `nat.nat_zero_eq_zero`.
