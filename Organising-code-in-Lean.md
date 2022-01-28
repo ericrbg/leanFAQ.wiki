@@ -40,6 +40,23 @@ end abc
 
 No.
 
-## What does `noncomputable` and `noncomputable theory` do?
+## What do `noncomputable` and `noncomputable theory` do?
 
 Lean is not only a theorem prover, but also a programming language. Therefore, it allows computing of things (and even using them for proofs! look up `dec_trivial` for further information). However, as mathematicians, we sometimes want to take data out of an existential, which cannot be computable. Therefore, to tell Lean about this, we need to warn it by putting `noncomputable` before the declaration. `noncomputable theory` marks all declarations in the current file `noncomputable`.
+
+# What are the `⦃⦄` binders?
+
+These are called "strict implicit" binders, and essentially are a slight variation on `{}`. The main issue with `{}` binders is that they can be too greedy in grabbing information sometimes, and expand too eagerly; these only grab information when needed. I think the example speaks a thousand words:
+
+```lean
+lemma foo (n : ℕ) (hn : 37 ≤ n) : n - 37 + 37 = n := sorry
+lemma foo₁ {n : ℕ} (hn : 37 ≤ n) : n - 37 + 37 = n := foo n hn
+lemma foo₂ ⦃n : ℕ⦄ (hn : 37 ≤ n) : n - 37 + 37 = n := foo n hn
+
+lemma bar : 37 ≤ 42 := sorry
+
+#check foo₁ bar -- same as `foo _ bar`
+#check foo₂ bar -- same as `foo _ bar`
+#check foo₁     -- same as `foo _`
+#check foo₂     -- same as `foo`
+```
