@@ -37,3 +37,7 @@ The instance of `has_pow ℝ ℝ` is in `analysis.special_functions.pow`. Please
 ## Why does `ℕ` have two (defeq) `0`s?
 
 Firstly, there's the `nat.zero` which is part of the inductive construction of `ℕ`; however, for `ℕ` to be a semiring, it also gets given a `has_zero` instance. Unfortunately, Lean internally pretty-prints `nat.zero` as 0, so this can lead to confusing error messages (for example, when you `apply nat.rec_on` and try to `rw` in the zero case). A useful lemma for this is `nat.nat_zero_eq_zero`.
+
+## What is "unknown declaration `_private. ...`"?
+
+Short answer: we don't really know, but usually making some sort of change anywhere and them re-sending to CI fixes it. For `mathlib` PRs, the usual recommended fix is to merge master.
