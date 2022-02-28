@@ -40,3 +40,5 @@ end
 ## You can divide by zero?! Are you guys nuts?! Inconsistency?
 
 No; we just allow it for convenience. It's really annoying to define a partially defined function, so what we usually do in Lean is instead create a function over the _whole_ type, and return nonsense when it makes no sense. For example, for `a b : ℝ`, `a / b` in Lean equals your normal `a / b` if `b ≠ 0`, and otherwise it equals `0`. We usually defer the obligation of proving that `b ≠ 0` to theorems, instead, which is a lot easier to work with.
+
+Further discussion can be found in [this post](https://xenaproject.wordpress.com/2020/07/05/division-by-zero-in-type-theory-a-faq/).
